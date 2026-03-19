@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://user@localhost:5432/viadb?schema=public"
+}
+
+model Meal {
+  id             Int       @id @default(autoincrement())
+  name           String
+  category       String
+  description    String
+  price          Float
+  deliveryWindow String
+  region         String
+  bookings       Booking[]
+}
+
+model Booking {
+  id            Int      @id @default(autoincrement())
+  recipientName String
+  relation      String
+  city          String
+  deliveryDate  DateTime
+  note          String?
+  createdAt     DateTime @default(now())
+  mealId        Int
+  meal          Meal     @relation(fields: [mealId], references: [id])
+}
